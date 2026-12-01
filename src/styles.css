@@ -1085,6 +1085,27 @@ button:focus-visible, input:focus-visible { outline: 2px solid #b58b53; outline-
 }
 .dev-tools-bar__label { padding: 0 5px; color: #d9b878; letter-spacing: .12em; font-size: 9px; font-weight: 700; }
 .dev-tools-bar__count { color: rgba(255,239,216,.7); white-space: nowrap; }
+.dev-tools-bar__lock-form { display: flex; align-items: center; gap: 8px; }
+.dev-tools-bar__lock-form input {
+  box-sizing: border-box;
+  width: 112px;
+  min-width: 0;
+  padding: 7px 10px;
+  border: 1px solid rgba(226,197,144,.34);
+  border-radius: 999px;
+  color: #fff1dc;
+  background: rgba(255,255,255,.08);
+  outline: none;
+  font: inherit;
+}
+.dev-tools-bar__lock-form input::placeholder { color: rgba(255,239,216,.55); }
+.dev-tools-bar__lock-form input:focus-visible {
+  border-color: rgba(226,197,144,.85);
+  box-shadow: 0 0 0 2px rgba(226,197,144,.16);
+}
+.dev-tools-bar__lock-form input:disabled { opacity: .55; cursor: not-allowed; }
+.dev-tools-bar__lock-form button:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+.dev-tools-bar__status { color: rgba(255,239,216,.68); font-size: 10px; white-space: nowrap; }
 .dev-tools-bar button {
   border: 1px solid rgba(226,197,144,.34);
   border-radius: 999px;
