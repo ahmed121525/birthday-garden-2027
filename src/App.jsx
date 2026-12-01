@@ -11,12 +11,59 @@ import { desktopLayout, loopPath, mobileLayout } from './lib/layout.js';
 import { readUnlockedTiles, rememberUnlockedTile } from './lib/storage.js';
 
 function DevToolsBar({ unlockedCount, totalCount, onUnlockAll, onLockAll }) {
+  // This toolbar exists only in Vite development builds. Keep its PIN in the
+  // ignored local .env.local file; never configure it in the production host.
+  const configuredPin = import.meta.env.VITE_DEVTOOLS_PIN || '';
+  const [isUnlocked, setIsUnlocked] = useState(false);
+  const [pin, setPin] = useState('');
+  const [hasError, setHasError] = useState(false);
+
+  const unlockTools = (event) => {
+    event.preventDefault();
+    if (!configuredPin) return;
+    if (pin === configuredPin) {
+      setIsUnlocked(true);
+      setPin('');
+      setHasError(false);
+    } else {
+      setHasError(true);
+    }
+  };
+
+  const lockTools = () => {
+    setIsUnlocked(false);
+    setPin('');
+    setHasError(false);
+  };
+
   return (
     <aside className="dev-tools-bar" aria-label="Development tile controls">
       <span className="dev-tools-bar__label">DEV</span>
-      <span className="dev-tools-bar__count">{unlockedCount}/{totalCount} unlocked</span>
-      <button type="button" onClick={onUnlockAll}>Unlock all tiles</button>
-      <button type="button" onClick={onLockAll}>Lock all tiles</button>
+      {!isUnlocked ? (
+        <form className="dev-tools-bar__lock-form" onSubmit={unlockTools}>
+          <label className="visually-hidden" htmlFor="dev-tools-pin">Developer tools PIN</label>
+          <input
+            id="dev-tools-pin"
+            type="password"
+            value={pin}
+            onChange={(event) => { setPin(event.target.value); setHasError(false); }}
+            placeholder="DEV PIN"
+            autoComplete="off"
+            disabled={!configuredPin}
+          />
+          <button type="submit" disabled={!configuredPin || !pin}>Unlock tools</button>
+          <span className="dev-tools-bar__status" role="status" aria-live="polite">
+            {!configuredPin ? 'Set VITE_DEVTOOLS_PIN in .env.local' : hasError ? 'Incorrect PIN' : 'Locked'}
+          </span>
+        </form>
+      ) : (
+        <>
+          <span className="dev-tools-bar__count">{unlockedCount}/{totalCount} unlocked</span>
+          <button type="button" onClick={onUnlockAll}>Unlock all tiles</button>
+          <button type="button" onClick={onLockAll}>Lock all tiles</button>
+          <button type="button" onClick={lockTools}>Lock DEV tools</button>
+        </>
+      )}
     </aside>
   );
 }
