@@ -1,7 +1,7 @@
 /**
  * CONTENT EDITING GUIDE
  * --------------------
- * This is the one place to add/edit the fifteen ordinary experiences.
+ * This is the one place to add/edit the eleven ordinary experiences.
  * Replace each `letter` string and `incorrectMessages` array with your text.
  * `virtue` is the password; `loadingLines` are the two lines shown before the letter.
  * Keep each tile's `id` unchanged after the website has been used, because unlocks
@@ -9,25 +9,8 @@
  */
 export const ordinaryTiles = [
   {
-    id: 'day-15',
-    label: '15 days to go',
-    releaseDate: '2026-12-31',
-    virtue: 'kindness',
-    flower: '✿',
-    flowerColor: '#F0B1BE',
-    petalCount: 6,
-    color: '#B44762',
-    tint: 'rgba(180, 71, 98, .30)',
-    loadingLines: [
-      'She makes gentleness feel like a language everyone understands.',
-      'Even the smallest kindness leaves a little light behind.',
-    ],
-    letter: 'Your letter for this day will be placed here.\n\nReplace this text with the complete letter, keeping the paragraph breaks you would like to preserve.',
-    incorrectMessages: [],
-  },
-  {
     id: 'day-14',
-    label: '14 days to go',
+    label: '11 days to go',
     releaseDate: '2027-01-01',
     virtue: 'grace',
     flower: '❀',
@@ -44,7 +27,7 @@ export const ordinaryTiles = [
   },
   {
     id: 'day-13',
-    label: '13 days to go',
+    label: '10 days to go',
     releaseDate: '2027-01-02',
     virtue: 'tenderness',
     flower: '❁',
@@ -61,7 +44,7 @@ export const ordinaryTiles = [
   },
   {
     id: 'day-12',
-    label: '12 days to go',
+    label: '9 days to go',
     releaseDate: '2027-01-03',
     virtue: 'compassion',
     flower: '✾',
@@ -78,7 +61,7 @@ export const ordinaryTiles = [
   },
   {
     id: 'day-11',
-    label: '11 days to go',
+    label: '8 days to go',
     releaseDate: '2027-01-04',
     virtue: 'patience',
     flower: '❃',
@@ -95,7 +78,7 @@ export const ordinaryTiles = [
   },
   {
     id: 'day-10',
-    label: '10 days to go',
+    label: '7 days to go',
     releaseDate: '2027-01-05',
     virtue: 'generosity',
     flower: '✽',
@@ -112,7 +95,7 @@ export const ordinaryTiles = [
   },
   {
     id: 'day-9',
-    label: '9 days to go',
+    label: '6 days to go',
     releaseDate: '2027-01-06',
     virtue: 'courage',
     flower: '✼',
@@ -129,7 +112,7 @@ export const ordinaryTiles = [
   },
   {
     id: 'day-8',
-    label: '8 days to go',
+    label: '5 days to go',
     releaseDate: '2027-01-07',
     virtue: 'empathy',
     flower: '❋',
@@ -146,7 +129,7 @@ export const ordinaryTiles = [
   },
   {
     id: 'day-7',
-    label: '7 days to go',
+    label: '4 days to go',
     releaseDate: '2027-01-08',
     virtue: 'resilience',
     flower: '❊',
@@ -163,7 +146,7 @@ export const ordinaryTiles = [
   },
   {
     id: 'day-6',
-    label: '6 days to go',
+    label: '3 days to go',
     releaseDate: '2027-01-09',
     virtue: 'warmth',
     flower: '❉',
@@ -180,7 +163,7 @@ export const ordinaryTiles = [
   },
   {
     id: 'day-5',
-    label: '5 days to go',
+    label: '2 days to go',
     releaseDate: '2027-01-10',
     virtue: 'wisdom',
     flower: '✻',
@@ -197,7 +180,7 @@ export const ordinaryTiles = [
   },
   {
     id: 'day-4',
-    label: '4 days to go',
+    label: '1 day to go',
     releaseDate: '2027-01-11',
     virtue: 'gentleness',
     flower: '✺',
@@ -212,55 +195,5 @@ export const ordinaryTiles = [
     letter: 'Your letter for this day will be placed here.\n\nReplace this text with the complete letter.',
     incorrectMessages: [],
   },
-  {
-    id: 'day-3',
-    label: '3 days to go',
-    releaseDate: '2027-01-12',
-    virtue: 'sincerity',
-    flower: '✥',
-    flowerColor: '#FFB9A6',
-    petalCount: 6,
-    color: '#B34D47',
-    tint: 'rgba(179, 77, 71, .30)',
-    loadingLines: [
-      'She lets her heart speak without dressing it in pretence.',
-      'Her sincerity is rare because it is so completely unforced.',
-    ],
-    letter: 'Your letter for this day will be placed here.\n\nReplace this text with the complete letter.',
-    incorrectMessages: [],
-  },
-  {
-    id: 'day-2',
-    label: '2 days to go',
-    releaseDate: '2027-01-13',
-    virtue: 'wonder',
-    flower: '❇',
-    flowerColor: '#D3B8F8',
-    petalCount: 8,
-    color: '#6B4E9B',
-    tint: 'rgba(107, 78, 155, .30)',
-    loadingLines: [
-      'She still knows how to be astonished by the little things.',
-      'Her sense of wonder makes the everyday feel newly discovered.',
-    ],
-    letter: 'Your letter for this day will be placed here.\n\nReplace this text with the complete letter.',
-    incorrectMessages: [],
-  },
-  {
-    id: 'day-1',
-    label: '1 day to go',
-    releaseDate: '2027-01-14',
-    virtue: 'devotion',
-    flower: '✤',
-    flowerColor: '#F2B5C1',
-    petalCount: 7,
-    color: '#8E263F',
-    tint: 'rgba(142, 38, 63, .30)',
-    loadingLines: [
-      'She gives her whole attention to the things and people she loves.',
-      'Her devotion is not noise; it is the quiet art of showing up.',
-    ],
-    letter: 'Your letter for this day will be placed here.\n\nReplace this text with the complete letter.',
-    incorrectMessages: [],
-  },
+
 ];

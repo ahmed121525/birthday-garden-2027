@@ -1,16 +1,18 @@
 const STORAGE_KEY = 'birthday-garden-2027:unlocked';
 
-export function readUnlockedTiles() {
+export function readUnlockedTiles(allowedIds = null) {
   try {
     const parsed = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || '[]');
-    return Array.isArray(parsed) ? parsed.filter((item) => typeof item === 'string') : [];
+    if (!Array.isArray(parsed)) return [];
+    const allowed = Array.isArray(allowedIds) ? new Set(allowedIds) : null;
+    return parsed.filter((item) => typeof item === 'string' && (!allowed || allowed.has(item)));
   } catch {
     return [];
   }
 }
 
-export function rememberUnlockedTile(tileId) {
-  const current = new Set(readUnlockedTiles());
+export function rememberUnlockedTile(tileId, allowedIds = null) {
+  const current = new Set(readUnlockedTiles(allowedIds));
   current.add(tileId);
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify([...current]));

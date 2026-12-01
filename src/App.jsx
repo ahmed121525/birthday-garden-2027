@@ -10,6 +10,8 @@ import { getCurrentTileIndex, getKolkataClock, getTileAvailability, isSpecialTil
 import { desktopLayout, loopPath, mobileLayout } from './lib/layout.js';
 import { readUnlockedTiles, rememberUnlockedTile } from './lib/storage.js';
 
+const GARDEN_TILE_IDS = [...ordinaryTiles.map((tile) => tile.id), specialTile.id];
+
 function DevToolsBar({ unlockedCount, totalCount, onUnlockAll, onLockAll }) {
   // This toolbar exists only in Vite development builds. Keep its PIN in the
   // ignored local .env.local file; never configure it in the production host.
@@ -334,10 +336,10 @@ function App() {
   const clock = useGardenClock();
   const previewAll = new URLSearchParams(window.location.search).get('preview')?.trim().toLowerCase() === 'all';
   const actualIndex = getCurrentTileIndex(clock);
-  const activeIndex = previewAll ? 14 : actualIndex;
+  const activeIndex = previewAll ? ordinaryTiles.length - 1 : actualIndex;
   const specialVisible = previewAll || isSpecialTileVisible(clock);
 
-  const [unlockedIds, setUnlockedIds] = useState(() => readUnlockedTiles());
+  const [unlockedIds, setUnlockedIds] = useState(() => readUnlockedTiles(GARDEN_TILE_IDS));
   const [selectedTile, setSelectedTile] = useState(null);
   const [view, setView] = useState('garden');
   const [password, setPassword] = useState('');
@@ -506,7 +508,7 @@ function App() {
     const candidate = password.trim().toLocaleLowerCase();
     const expected = String(selectedTile.special ? specialTile.password : selectedTile.virtue).trim().toLocaleLowerCase();
     if (expected && candidate === expected) {
-      const nextUnlocked = rememberUnlockedTile(selectedTile.id);
+      const nextUnlocked = rememberUnlockedTile(selectedTile.id, GARDEN_TILE_IDS);
       setUnlockedIds(nextUnlocked);
       setHasError(false);
       setView('loading');
@@ -539,7 +541,7 @@ function App() {
   }, [view]);
 
   useEffect(() => {
-    const syncUnlocked = () => setUnlockedIds(readUnlockedTiles());
+    const syncUnlocked = () => setUnlockedIds(readUnlockedTiles(GARDEN_TILE_IDS));
     window.addEventListener('storage', syncUnlocked);
     return () => window.removeEventListener('storage', syncUnlocked);
   }, []);
@@ -550,7 +552,7 @@ function App() {
     : selectedTile;
 
   const unlockAllForTesting = () => {
-    const allIds = [...ordinaryTiles.map((tile) => tile.id), specialTile.id];
+    const allIds = GARDEN_TILE_IDS;
     try {
       window.localStorage.setItem('birthday-garden-2027:unlocked', JSON.stringify(allIds));
     } catch {

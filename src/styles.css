@@ -82,7 +82,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid #b58b53; outline-
 }
 .garden-stage--mobile {
   width: 100%;
-  aspect-ratio: 1000 / 5550;
+  aspect-ratio: 1000 / 4020;
 }
 .connector-map {
   position: absolute;

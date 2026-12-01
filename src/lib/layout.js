@@ -13,22 +13,27 @@ export const desktopLayout = {
     { x: 235, y: 485 },
     { x: 790, y: 495 },
     { x: 890, y: 710 },
-    { x: 655, y: 820 },
-    { x: 360, y: 775 },
-    { x: 105, y: 900 },
-    { x: 500, y: 940 },
   ],
   special: { x: 500, y: 525 },
 };
 
 export const mobileLayout = {
   width: 1000,
-  height: 5550,
-  points: Array.from({ length: 15 }, (_, index) => ({
-    x: index % 2 === 0 ? 285 : 715,
-    y: index < 7 ? 180 + index * 320 : 3100 + (index - 7) * 320,
-  })),
-  special: { x: 500, y: 2600 },
+  height: 4020,
+  points: [
+    { x: 285, y: 170 },
+    { x: 715, y: 500 },
+    { x: 285, y: 830 },
+    { x: 715, y: 1160 },
+    { x: 285, y: 1490 },
+    { x: 715, y: 2180 },
+    { x: 285, y: 2510 },
+    { x: 715, y: 2840 },
+    { x: 285, y: 3170 },
+    { x: 715, y: 3500 },
+    { x: 285, y: 3830 },
+  ],
+  special: { x: 500, y: 1835 },
 };
 
 export function loopPath(from, to, seed = 0, bend = 68) {
